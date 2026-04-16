@@ -1,0 +1,160 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+{% if user.is_authenticated %}
+    {{ user.username }}'s Cart
+{% else %}
+    Cart
+{% endif %}
+{% endblock %}
+
+
+{% block content %}
+<section class="container py-5">
+
+    <h2 class="fw-bold mb-4 text-center">🛒 Your Cart</h2>
+
+    {% if user.is_authenticated %}
+
+        {% if cart_items %}
+
+        <div class="row g-4">
+
+            <!-- CART ITEMS -->
+            <div class="col-lg-8">
+                {% for item in cart_items %}
+                <div class="card border-0 shadow-sm rounded-4 mb-3">
+                    <div class="card-body">
+
+                        <div class="row align-items-center">
+
+                            <!-- IMAGE -->
+                            <div class="col-md-3 text-center">
+                                <img src="{{ item.product.thumbnail.url }}"
+                                     class="img-fluid rounded-3"
+                                     style="max-height:100px; object-fit:cover;">
+                            </div>
+
+                            <!-- PRODUCT INFO -->
+                            <div class="col-md-3">
+                                <h6 class="fw-semibold mb-1">
+                                    {{ item.product.title }}
+                                </h6>
+                                <small class="text-muted">
+                                    ₹{{ item.product.price }}
+                                </small>
+                            </div>
+
+                            <!-- QUANTITY -->
+                            <div class="col-md-3">
+                                <div class="d-flex align-items-center justify-content-center">
+
+                                  <form method="post" action="{% url 'update_cart' %}">
+    {% csrf_token %}
+    <input type="hidden" name="item_id" value="{{ item.id }}">
+    <input type="hidden" name="action" value="decrease">
+    <button class="btn btn-light border rounded-circle px-2">−</button>
+</form>
+
+                                    <span class="fw-bold px-2">
+                                        {{ item.quantity }}
+                                    </span>
+
+                                    <form method="post" action="{% url 'update_cart' %}">
+    {% csrf_token %}
+    <input type="hidden" name="item_id" value="{{ item.id }}">
+    <input type="hidden" name="action" value="increase">
+    <button class="btn btn-light border rounded-circle px-2">+</button>
+</form>
+
+                                </div>
+                            </div>
+
+                            <!-- SUBTOTAL -->
+                            <div class="col-md-2 text-center">
+                                <strong>₹{{ item.sub_total }}</strong>
+                            </div>
+
+                            <!-- REMOVE -->
+                            <div class="col-md-1 text-end">
+                               <form method="post" action="{% url 'update_cart' %}">
+    {% csrf_token %}
+    <input type="hidden" name="item_id" value="{{ item.id }}">
+    <input type="hidden" name="action" value="remove">
+    
+    <button type="submit" class="btn btn-sm btn-outline-danger rounded-circle">
+        ✕
+    </button>
+</form>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-lg rounded-4 p-4 sticky-top" style="top: 20px;">
+
+                    <h5 class="fw-bold mb-3">Order Summary</h5>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>₹{{ total_price }}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Delivery</span>
+                        <span class="text-success">Free</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between fw-bold mb-3">
+                        <span>Total</span>
+                        <span>₹{{ total_price }}</span>
+                    </div>
+
+                    <a href="{% url 'create_order' %}" class="btn btn-dark w-100 py-2 rounded-3">
+                        Proceed to Checkout
+                    </a>
+
+                    <a href="{% url 'product_list' %}" class="btn btn-link text-decoration-none mt-2 w-100">
+                        Continue Shopping
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY CART -->
+        <div class="text-center py-5">
+            <h4 class="fw-semibold">Your cart is empty 😕</h4>
+            <p class="text-muted">Looks like you haven’t added anything yet.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-dark mt-3 px-4">
+                Start Shopping
+            </a>
+        </div>
+
+        {% endif %}
+
+    {% else %}
+
+    <!-- NOT LOGGED IN -->
+    <div class="text-center py-5">
+        <h4 class="fw-semibold">Please login to view your cart 🔐</h4>
+        <a href="/login/" class="btn btn-dark mt-3 px-4">
+            Login
+        </a>
+    </div>
+
+    {% endif %}
+
+</section>
+{% endblock %}

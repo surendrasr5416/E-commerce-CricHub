@@ -1,0 +1,100 @@
+{% extends "base/base.html" %}
+
+{% block title %}Contact CricHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+        <h1 class="display-4">Contact CricHub</h1>
+        <p class="lead">
+            Have questions about cricket gear? We're here to help you.
+        </p>
+    </div>
+
+    <div class="row">
+        
+        <!-- Contact Form -->
+        <div class="col-md-7">
+            <div class="card shadow-sm p-4">
+                <h3 class="mb-4">Send Us a Message</h3>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <input type="text" name="subject" class="form-control" placeholder="Order / Product Query">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea name="message" rows="5" class="form-control" placeholder="Write your message..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-md-5">
+            <div class="p-4 bg-light rounded shadow-sm">
+                <h3>Contact Information</h3>
+
+                <p class="mt-3">
+                    <strong>📍 Address:</strong><br>
+                    CricHub Sports Store, Bengaluru, India
+                </p>
+
+                <p>
+                    <strong>📞 Phone:</strong><br>
+                    +91 98765 43210
+                </p>
+
+                <p>
+                    <strong>📧 Email:</strong><br>
+                    support@crichub.com
+                </p>
+
+                <p>
+                    <strong>⏰ Working Hours:</strong><br>
+                    Mon - Sat: 9 AM - 8 PM
+                </p>
+            </div>
+
+            <!-- Social Media -->
+            <div class="mt-4 text-center">
+                <h5>Follow CricHub</h5>
+                <a href="#" class="btn btn-outline-dark btn-sm m-1">Facebook</a>
+                <a href="#" class="btn btn-outline-dark btn-sm m-1">Instagram</a>
+                <a href="#" class="btn btn-outline-dark btn-sm m-1">Twitter</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Map -->
+    <div class="mt-5">
+        <h3 class="text-center mb-3">Our Location</h3>
+        <div class="ratio ratio-16x9">
+            <iframe src="https://maps.google.com/maps?q=Bengaluru&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

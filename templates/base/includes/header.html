@@ -1,0 +1,92 @@
+{% load static %}
+
+<header>
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><img src="{% static 'icons/crichublogo.png' %}" width="30px" alt="">CricHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"px
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{% url 'home_page' %}">Home</a>
+                    </li>
+                     
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            More
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'about_page' %}">About</a></li>
+                            
+                            <li><a class="dropdown-item" href="{% url 'contact_page' %}">Contact</a></li>
+
+                            <li><a class="dropdown-item" href="{% url 'product_list'%}">Products</a></li>
+                            
+
+                        </ul>
+                    </li>
+
+
+                    
+                    {% if user.is_staff %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Manage
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'carousel_page' %}">Carousels</a></li>
+                            <!-- <li><a class="dropdown-item" href=""></a></li> -->
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="{% url 'product_list'%}">Products</a></li>
+                        </ul>
+                    </li>
+                    {% endif %}
+
+                    <!-- Accounts -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            {% if user.is_authenticated %}
+                            {{user.username.capitalize}}
+                            {% else %}
+
+                            Accounts
+                            
+                            {% endif %}
+                        </a>
+                        <ul class="dropdown-menu">
+                           
+                            {% if user.is_authenticated %}
+                             <li><a class="dropdown-item" href="{% url 'cart_page' %}">My CART</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                                <form action="{% url 'logout' %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item">Logout</button>
+                                </form>
+                            </li>
+                           
+                            {% else %}
+                            <li><a class="dropdown-item" href="{% url 'signin' %}">Login</a></li>
+                            <li><a class="dropdown-item" href="{% url 'signup' %}">Register</a></li>
+                            {% endif %}
+                        </ul>
+                    </li>
+                    
+                </ul>
+                <form class="d-flex" role="search" method="get" action="{% url 'search_view' %}">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="q" value="{{query}}"/>
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+</header>
